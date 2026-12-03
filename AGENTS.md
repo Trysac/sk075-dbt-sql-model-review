@@ -34,9 +34,9 @@ of `build.sbt.lock`. It stops at the first failure.
 | `scripts/` | The single definition of the quality gates (`Check.java`) and the factory's dependency tool. |
 | `docs/` | Architecture, decisions (ADRs), testing, security, project record, stack. |
 | `project/` | The sbt version and the build's plugins, pinned. |
-| `fabrica.json` | Install and check commands used by the factory and CI. |
+| `fabrica.json` | Install and check commands used by the factory and local validation. |
 | `docs-manifest.json` | Documentation files the docs gate requires. |
-| `.github/` | CI wrapper and Dependabot configuration. |
+| `.github/` | Dependabot configuration (no GitHub Actions; validated locally). |
 
 ## Conventions
 
