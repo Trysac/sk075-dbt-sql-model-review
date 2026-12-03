@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `dbtrev` CLI (`scan DIR [--format json|md]`, `rules`) with rules SK075-R01 to SK075-R07 for offline review of dbt models and schema files, plus the Lite skill and PRO pack.
 - Initial project structure from the factory utility template.

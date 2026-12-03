@@ -1,47 +1,59 @@
 # dbt-sql-model-review
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk075-dbt-sql-model-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk075-dbt-sql-model-review/actions/workflows/ci.yml)
+Offline static review of dbt projects: layering, missing tests and docs,
+incremental config, `SELECT *` and costly joins. It reads `models/*.sql` and
+schema files only: it never runs dbt, never connects to a warehouse and never
+touches the network. Output is deterministic JSON or Markdown.
 
-Review dbt projects from files: layering, missing tests and docs, incremental config, SELECT *, costly joins. Offline static check of models and schema.yml
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+The repository also holds an agent skill (`skill/dbt-sql-model-review/`, free
+Lite version with sh/awk checks for R01, R04 and R07 that run without the CLI).
 
 ## Install
 
-Maven coordinates `io.github.trysac:dbt-sql-model-review_3` (Scala 3). Until it is published to Maven
-Central, build it from a release tag through JitPack (`https://jitpack.io`), then declare in
-`build.sbt`:
+Requires a JDK 21 and sbt.
 
-```scala
-libraryDependencies += "io.github.trysac" %% "dbt-sql-model-review" % "0.1.0"
+```
+sbt compile
 ```
 
-Requires Scala 3.9 or newer and Java 21 or newer. No dependencies outside the Scala standard
-library.
+In this document `dbtrev` stands for `sbt "run ..."` (the `Main` object of
+package `io.github.trysac.dbt_sql_model_review`).
 
 ## Usage
 
-```scala
-import io.github.trysac.dbt_sql_model_review.Text
-
-// normalize trims surrounding whitespace and lower-cases the text.
-val name = Text.normalize("  Hello World ") // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   ") // throws BlankInputException ("input is blank")
+```
+dbtrev scan DIR [--format json|md]
+dbtrev rules [--format json|md]
 ```
 
-## Documentation
+`DIR` is the dbt project folder and must contain `models/`. Example run on the
+clean fixture project (JSON is the default format):
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```
+$ dbtrev scan src/test/resources/fixtures/clean
+{"count":0,"findings":[]}
+```
+
+Rules (details in `docs/rules.md`):
+
+- SK075-R01 model without any test in schema.yml
+- SK075-R02 key without unique/not_null
+- SK075-R03 mart that references source() directly
+- SK075-R04 SELECT * in a non-staging model
+- SK075-R05 incremental without unique_key or is_incremental() filter
+- SK075-R06 join without condition or CROSS JOIN
+- SK075-R07 model without description
+
+See `docs/usage.md` for all flags.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | no findings |
+| 1 | findings reported |
+| 2 | usage error (bad flag, missing directory, unreadable or oversized file) |
 
 ## License
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+MIT.
