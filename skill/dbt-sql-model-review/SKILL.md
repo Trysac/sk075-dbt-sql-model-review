@@ -1,6 +1,8 @@
 ---
 name: dbt-sql-model-review
 description: "Review dbt projects from files: layering, missing tests and docs, incremental config, SELECT *, costly joins. Offline static check of models and schema.yml. Use when reviewing dbt models or schema.yml before a merge."
+metadata:
+  version: "1.0.0"
 ---
 
 # dbt SQL model review (Lite)
@@ -12,6 +14,14 @@ Offline, read-only review of a dbt project folder. It never runs dbt, never conn
 - Files `models/*.sql` or `schema.yml` are in scope.
 - The user says "review my dbt model" or "this query is expensive".
 - A new incremental model appears.
+
+## When NOT to use
+
+- Running dbt or the warehouse: the review is static and never executes models.
+- OLTP schema and index design: use schema-index-design-review.
+- Query plans from the warehouse: use the warehouse profiler; this review reads model files.
+- Defining which events to track: use analytics-tracking-plan.
+- Warehouse cost commitments: use finops-savings-plan.
 
 ## Agent flow
 
