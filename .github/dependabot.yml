@@ -9,6 +9,10 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "chore(deps)"
+    # scripts/Check.java reads the coverage report under target/scala-3.9.0; a Scala bump breaks the gate
+    # until the factory template moves (factory-improvements: scala coverage path).
+    ignore:
+      - dependency-name: "org.scala-lang:scala3-library_3"
     groups:
       minor-and-patch:
         update-types:
