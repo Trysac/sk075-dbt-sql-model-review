@@ -1,5 +1,6 @@
 # Grouped so a repository gets a few update PRs a month instead of one per package or action (LESSONS L61):
-# library updates in one weekly PR for minor and patch versions (majors stay separate, they need review).
+# library updates in one weekly PR for minor and patch versions (majors stay separate, they need review), and
+# every GitHub Actions update in one monthly PR.
 version: 2
 updates:
   - package-ecosystem: "sbt"
@@ -8,12 +9,22 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "chore(deps)"
+    # scripts/Check.java reads the coverage report under target/scala-3.9.0; a Scala bump breaks the gate
+    # until the factory template moves (factory-improvements: scala coverage path).
+    ignore:
+      - dependency-name: "org.scala-lang:scala3-library_3"
     groups:
       minor-and-patch:
         update-types:
           - "minor"
           - "patch"
-    ignore:
-      - dependency-name: "org.scala-sbt:sbt"
-        update-types:
-          - "version-update:semver-major"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
