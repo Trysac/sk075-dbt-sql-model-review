@@ -5,7 +5,7 @@ addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2")
 // Lint: scalafix with the rules of .scalafix.conf.
 addSbtPlugin("ch.epfl.scala" % "sbt-scalafix" % "0.14.10")
 // Coverage: scoverage (the Scala 3 compiler's own instrumentation).
-addSbtPlugin("org.scoverage" % "sbt-scoverage" % "2.4.4")
+addSbtPlugin("org.scoverage" % "sbt-scoverage" % "2.4.5")
 // Lockfile: build.sbt.lock records every resolved artifact; the lint gate fails when it is stale.
 addSbtPlugin("software.purpledragon" % "sbt-dependency-lock" % "1.5.1")
 
