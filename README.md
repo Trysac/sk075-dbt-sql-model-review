@@ -19,6 +19,10 @@ sbt compile
 In this document `dbtrev` stands for `sbt "run ..."` (the `Main` object of
 package `io.github.trysac.dbt_sql_model_review`).
 
+## Use it in an agent
+
+To use it in an agent, copy the folder `skill/dbt-sql-model-review/` to where it looks for skills (Claude Code: `~/.claude/skills/`), start a new session and ask for the task ("Review these dbt models.") or call `/dbt-sql-model-review`.
+
 ## Usage
 
 ```
