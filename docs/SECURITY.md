@@ -9,7 +9,7 @@
   exact version in `build.sbt`, every resolved artifact recorded with its checksum in
   `build.sbt.lock` (the lint gate fails when it is stale), the sbt version pinned in
   `project/build.properties`, OSV-Scanner over the locked library dependencies and over the whole
-  lockfile in the gates, Dependabot weekly updates, actions pinned by commit SHA, minimal workflow
+  lockfile in the gates, actions pinned by commit SHA, minimal workflow
   permissions.
 - **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
   and in CI; `.env` files are git-ignored.
